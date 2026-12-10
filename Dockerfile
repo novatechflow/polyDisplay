@@ -7,7 +7,7 @@ COPY *.go ./
 COPY VERSION ./
 RUN CGO_ENABLED=0 go build -o /polydisplayd .
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates
 WORKDIR /app
 COPY --from=build /polydisplayd /app/polydisplayd
